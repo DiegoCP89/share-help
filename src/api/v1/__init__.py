@@ -1,0 +1,9 @@
+from fastapi import APIRouter
+
+from src.api.v1.users import router as users_router
+
+# Consolidated router for all v1 endpoints
+api_router = APIRouter()
+
+# Register domain vertical slices
+api_router.include_router(users_router)

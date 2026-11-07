@@ -1,5 +1,6 @@
 from fastapi import FastAPI
 
+from src.api.v1 import api_router
 from src.core.config import settings
 
 app = FastAPI(
@@ -9,7 +10,14 @@ app = FastAPI(
 )
 
 
-@app.get("/health", tags=["System"])
+@app.get("/health", tags=["Health"])
 async def health_check() -> dict[str, str]:
-    """Operational health check endpoint for monitoring uptime and deployment status."""
-    return {"status": "healthy", "service": settings.PROJECT_NAME}
+    """Basic health check endpoint returning operational status and service metadata."""
+    return {
+        "status": "healthy",
+        "service": settings.PROJECT_NAME,
+    }
+
+
+# Mount API v1 router under the standardized version prefix
+app.include_router(api_router, prefix=settings.API_V1_STR)
