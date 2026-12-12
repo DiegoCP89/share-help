@@ -27,3 +27,6 @@ htmlcov/
 #windows
 desktop.ini
 anotacoes.txt
+
+# Claude
+CLAUDE.md
