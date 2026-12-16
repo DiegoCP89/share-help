@@ -5,6 +5,7 @@ from typing import Annotated
 from fastapi import APIRouter, Depends, HTTPException, Query, status
 from sqlalchemy.ext.asyncio import AsyncSession
 
+from src.core.security import require_write_api_key
 from src.db.session import get_db_session
 from src.schemas.user import UserCreate, UserRead
 from src.services.user_service import UserService
@@ -25,6 +26,7 @@ UserServiceDep = Annotated[UserService, Depends(get_user_service)]
 
 @router.post(
     "",
+    dependencies=[Depends(require_write_api_key)],
     response_model=UserRead,
     status_code=status.HTTP_201_CREATED,
     summary="Register a new disaster response user",

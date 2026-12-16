@@ -17,6 +17,7 @@ class Settings(BaseSettings):
     API_V1_STR: str = "/api/v1"
     ENVIRONMENT: str = "development"
     DEBUG: bool = True
+    API_KEY: str | None = None
 
     # Database configuration defaults
     POSTGRES_USER: str = "postgres"

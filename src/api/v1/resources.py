@@ -6,6 +6,7 @@ from fastapi import APIRouter, Depends, HTTPException, Query
 from fastapi import status as http_status
 from sqlalchemy.ext.asyncio import AsyncSession
 
+from src.core.security import require_write_api_key
 from src.db.session import get_db_session
 from src.models.resource import ResourceCategory, ResourceStatus
 from src.schemas.resource import ResourceCreate, ResourceRead
@@ -26,6 +27,7 @@ ResourceServiceDep = Annotated[ResourceService, Depends(get_resource_service)]
 
 @router.post(
     "",
+    dependencies=[Depends(require_write_api_key)],
     response_model=ResourceRead,
     status_code=http_status.HTTP_201_CREATED,
     summary="Register a new disaster relief resource",

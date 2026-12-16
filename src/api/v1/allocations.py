@@ -6,6 +6,7 @@ from fastapi import APIRouter, Depends, HTTPException, Query
 from fastapi import status as http_status
 from sqlalchemy.ext.asyncio import AsyncSession
 
+from src.core.security import require_write_api_key
 from src.db.session import get_db_session
 from src.models.allocation import AllocationStatus
 from src.schemas.allocation import AllocationCreate, AllocationRead
@@ -26,6 +27,7 @@ AllocationServiceDep = Annotated[AllocationService, Depends(get_allocation_servi
 
 @router.post(
     "",
+    dependencies=[Depends(require_write_api_key)],
     response_model=AllocationRead,
     status_code=http_status.HTTP_201_CREATED,
     summary="Allocate a relief resource to an assistance request",
