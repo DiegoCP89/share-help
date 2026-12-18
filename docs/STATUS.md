@@ -1,8 +1,9 @@
 # Share Help — Project Status
 
-- **Current Phase:** Gate 8 Completed — Ready for Next Roadmap Priorities
+- **Current Phase:** Gate 8 baseline delivered; Gate 4 partially open (no type checker, no pre-commit)
 - **Last Verified Gate:** Gate 8 — Integration, Hardening, and Operational Readiness
-- **Last Verified Suite:** 30 automated tests passing (`1 health + 6 users + 6 resources + 5 requests + 7 allocations + 3 security`)
+- **Last Verified Suite:** 30 automated tests passing (`1 health + 6 users + 6 resources + 5 requests + 7 allocations + 3 security`), all against in-memory service fakes; no test exercises the real PostgreSQL database yet
+- **Last Verified CI:** GitHub Actions green on `main` at `bf467b3`
 
 ## Completed Vertical Slices
 
@@ -28,3 +29,24 @@
 
 - `AuditLog` (`src/models/audit.py`) is modeled in the persistence layer (`audit_logs` with `JSONB` snapshots) and ready for service-level event emission in a future increment.
 - Authentication currently uses an operational `API_KEY` boundary rather than full per-user JWT/OAuth2 and RBAC.
+
+## Prioritized Backlog
+
+Tracked as GitHub issues on the [Share Help Backlog](https://github.com/users/DiegoCP89/projects/14) project board.
+
+| Issue | Item | State | Notes |
+| ----- | ---- | ----- | ----- |
+| #1 | Add mypy to the quality baseline (local + CI) | Ready | Closes the Gate 4 gap; first task under the Issue → Branch → PR flow |
+| #2 | Integration tests against real PostgreSQL | Backlog | Prove generated SQL, `Numeric`/`JSONB` types, and `Allocations` transaction/row locking outside the fakes |
+| #3 | `Allocations` lifecycle transitions (`DISPATCHED`, `DELIVERED`, `CANCELLED` with atomic stock return) | Backlog | Blocked by #2 |
+| #4 | Emit `AuditLog` events from the service layer | Backlog | Blocked by #2 |
+| #6 | Responsive web client, first vertical slice (MVP scope per ADR 0002) | Backlog | Blocked by #2 |
+| #7 | Deploy to a hosted environment with rollback and restore procedure | Backlog | Should follow #2; closes the Gate 8 deployment gap |
+| #8 | Read-only NWS weather alerts for Texas | Backlog | Can start after #2 |
+| #5 | Architecture review and project retrospective (Gate 9) | Backlog | Blocked by #3 and #4; last |
+
+## Working Agreements
+
+- From now on, changes reach `main` only through a GitHub Issue, a dedicated branch, and a Pull Request with green CI. Until `bf467b3` every commit was pushed directly to `main`.
+- The repository ruleset "Protect main" (created 2026-12-18) enforces this: pull request required (0 approvals, conversations resolved), required status check `Code Quality & Automated Tests` on an up-to-date branch, no force pushes, no branch deletion, no bypass actors.
+- Local quality gates before every commit: `ruff format .` → `ruff check .` → `ruff format --check .` → `pytest` (plus `mypy src` once backlog item #0 lands).
