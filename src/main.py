@@ -2,6 +2,7 @@ import json
 import logging
 import time
 import uuid
+from collections.abc import Awaitable, Callable
 
 from fastapi import FastAPI, Request, Response
 
@@ -24,7 +25,10 @@ app = FastAPI(
 
 
 @app.middleware("http")
-async def request_context_middleware(request: Request, call_next) -> Response:
+async def request_context_middleware(
+    request: Request,
+    call_next: Callable[[Request], Awaitable[Response]],
+) -> Response:
     """Attach a correlation X-Request-ID header and emit structured request logs."""
     incoming_id = request.headers.get("X-Request-ID")
     request_id = incoming_id.strip() if incoming_id and incoming_id.strip() else str(uuid.uuid4())
