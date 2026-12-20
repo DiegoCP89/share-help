@@ -23,7 +23,7 @@
 2. **Write Endpoint Security Guard (`src/core/config.py`, `src/core/security.py`, `tests/test_security.py`)**
    - Optional environment-driven `API_KEY` validation (`X-API-Key` header using constant-time comparison) enforcing `401 Unauthorized` and `403 Forbidden` on `POST` routes when enabled.
 3. **Operational Runbook (`docs/RUNBOOK.md`)**
-   - Documented environment setup, Alembic migrations, local server startup, quality gates, error troubleshooting, and known operational boundaries.
+   - Documents environment setup, dependency installation, Alembic migrations, local server startup, and local quality gates. Troubleshooting and known operational limits are tracked in #7.
 
 ## Known Scope & Future Roadmap
 
@@ -41,8 +41,9 @@ Tracked as GitHub issues on the [Share Help Backlog](https://github.com/users/Di
 | #3 | `Allocations` lifecycle transitions (`DISPATCHED`, `DELIVERED`, `CANCELLED` with atomic stock return) | Backlog | Blocked by #2 |
 | #4 | Emit `AuditLog` events from the service layer | Backlog | Blocked by #2 |
 | #6 | Responsive web client, first vertical slice (MVP scope per ADR 0002) | Backlog | Blocked by #2 |
-| #7 | Deploy to a hosted environment with rollback and restore procedure | Backlog | Should follow #2; closes the Gate 8 deployment gap |
+| #7 | Deploy to a hosted environment with rollback and restore procedure | Backlog | Blocked by #9; should follow #2; closes the Gate 8 deployment gap |
 | #8 | Read-only NWS weather alerts for Texas | Backlog | Can start after #2 |
+| #9 | Separate runtime and development dependencies (pin transitives, fix httpx deprecation) | Backlog | Must be done before #7 |
 | #5 | Architecture review and project retrospective (Gate 9) | Backlog | Blocked by #3 and #4; last |
 
 ## Working Agreements
